@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Scam Shield – Detect, Explain & Prevent Digital Scams</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 16px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 32px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #60a5fa 0%, #34d399 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        header p {
+            font-size: 1rem;
+            color: #94a3b8;
+        }
+
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        @media (max-width: 768px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+            header h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: #475569;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+        }
+
+        .card h2 {
+            font-size: 1.3rem;
+            margin-bottom: 16px;
+            color: #f1f5f9;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            color: #e2e8f0;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.1);
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .red-flag-hint {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            margin-top: 8px;
+        }
+
+        .flag-tag {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin: 2px;
+        }
+
+        .flag-urgency {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+        }
+
+        .flag-payment {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+        }
+
+        .flag-link {
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+            color: white;
+            flex: 1;
+            min-width: 120px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 16px rgba(59, 130, 246, 0.4);
+        }
+
+        .btn-secondary {
+            background: #334155;
+            color: #e2e8f0;
+            flex: 1;
+            min-width: 100px;
+        }
+
+        .btn-secondary:hover {
+            background: #475569;
+        }
+
+        .btn-sample {
+            background: #1e40af;
+            color: #bfdbfe;
+            padding: 8px 12px;
+            font-size: 0.85rem;
+            flex: 0 1 auto;
+        }
+
+        .btn-sample:hover {
+            background: #1e3a8a;
+        }
+
+        .samples-section {
+            margin-bottom: 16px;
+        }
+
+        .samples-label {
+            font-size: 0.9rem;
+            color: #94a3b8;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .result-section {
+            margin-top: 24px;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 16px;
+        }
+
+        .risk-low {
+            background: rgba(34, 197, 94, 0.2);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.4);
+        }
+
+        .risk-suspicious {
+            background: rgba(245, 158, 11, 0.2);
+            color: #fcd34d;
+            border: 1px solid rgba(245, 158, 11, 0.4);
+        }
+
+        .risk-high {
+            background: rgba(239, 68, 68, 0.2);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.4);
+        }
+
+        .risk-score-meter {
+            margin: 16px 0;
+        }
+
+        .score-label {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .score-bar {
+            width: 100%;
+            height: 12px;
+            background: #0f172a;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid #334155;
+        }
+
+        .score-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #22c55e 0%, #eab308 50%, #ef4444 100%);
+            transition: width 0.4s ease;
+        }
+
+        .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-top: 20px;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            display: inline-block;
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(180deg, #60a5fa 0%, #34d399 100%);
+            border-radius: 2px;
+        }
+
+        .bullet-list {
+            list-style: none;
+            margin: 12px 0;
+        }
+
+        .bullet-list li {
+            padding: 8px 0 8px 24px;
+            position: relative;
+            color: #cbd5e1;
+            line-height: 1.5;
+            font-size: 0.95rem;
+        }
+
+        .bullet-list li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #60a5fa;
+            font-weight: bold;
+        }
+
+        .hook-tag {
+            display: inline-block;
+            background: rgba(168, 85, 247, 0.2);
+            color: #d8b4fe;
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .playbook-timeline {
+            background: #0f172a;
+            border-left: 3px solid #60a5fa;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+            font-size: 0.9rem;
+        }
+
+        .playbook-step {
+            padding: 8px 0;
+            color: #cbd5e1;
+        }
+
+        .playbook-step strong {
+            color: #f1f5f9;
+        }
+
+        .toggle-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 48px;
+            height: 28px;
+            background: #334155;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+        }
+
+        .toggle-switch.active {
+            background: #60a5fa;
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            top: 2px;
+            left: 2px;
+            transition: left 0.3s;
+        }
+
+        .toggle-switch.active::after {
+            left: 22px;
+        }
+
+        .engine-status {
+            font-size: 0.9rem;
+            color: #94a3b8;
+        }
+
+        .engine-status.live {
+            color: #86efac;
+        }
+
+        .engine-status.local {
+            color: #fcd34d;
+        }
+
+        .quiz-mode {
+            background: #0f172a;
+            border: 2px dashed #60a5fa;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+        }
+
+        .quiz-scenario {
+            margin-bottom: 16px;
+        }
+
+        .quiz-text {
+            background: #1e293b;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .quiz-buttons {
+            display: flex;
+            gap: 8px;
+        }
+
+        .btn-quiz {
+            flex: 1;
+            padding: 10px;
+            border: 2px solid #334155;
+            border-radius: 6px;
+            background: transparent;
+            color: #cbd5e1;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-quiz:hover {
+            border-color: #60a5fa;
+            color: #60a5fa;
+        }
+
+        .btn-quiz.safe {
+            border-color: #22c55e;
+            color: #86efac;
+        }
+
+        .btn-quiz.scam {
+            border-color: #ef4444;
+            color: #fca5a5;
+        }
+
+        .quiz-result {
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+
+        .quiz-result.correct {
+            background: rgba(34, 197, 94, 0.1);
+            color: #86efac;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .quiz-result.incorrect {
+            background: rgba(239, 68, 68, 0.1);
+            color: #fca5a5;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .warning-card {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+        }
+
+        .warning-card-title {
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            font-size: 1rem;
+        }
+
+        .warning-card-item {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+        }
+
+        .warning-card-label {
+            color: #94a3b8;
+            font-weight: 600;
+        }
+
+        .warning-card-value {
+            color: #cbd5e1;
+            margin-top: 4px;
+        }
+
+        .copy-button {
+            width: 100%;
+            margin-top: 12px;
+        }
+
+        .url-list {
+            background: #0f172a;
+            border-left: 3px solid #a855f7;
+            padding: 12px;
+            border-radius: 6px;
+            margin: 12px 0;
+        }
+
+        .url-item {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+            padding: 6px 0;
+            word-break: break-all;
+        }
+
+        .url-item.suspicious {
+            color: #fca5a5;
+        }
+
+        .url-item.safe {
+            color: #86efac;
+        }
+
+        .prompt-drawer {
+            background: #0f172a;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .prompt-drawer-title {
+            font-weight: 700;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+        }
+
+        .prompt-text {
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.8rem;
+            color: #94a3b8;
+            line-height: 1.4;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .history-section {
+            margin-top: 24px;
+        }
+
+        .history-item {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .history-item:hover {
+            border-color: #60a5fa;
+            background: #293548;
+        }
+
+        .history-item-text {
+            color: #cbd5e1;
+            margin-bottom: 8px;
+            max-height: 50px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .history-item-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        .history-clear {
+            margin-top: 12px;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-section {
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: #64748b;
+            padding: 40px 20px;
+            font-size: 0.95rem;
+        }
+
+        .empty-state svg {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🛡️ AI Scam Shield</h1>
+            <p>Detect, Explain & Prevent Digital Scams</p>
+        </header>
+
+        <div class="main-grid">
+            <!-- Left Column: Input & Controls -->
+            <div class="card">
+                <h2>Paste Suspicious Message</h2>
+
+                <div class="toggle-container">
+                    <button class="toggle-switch active" id="engineToggle"></button>
+                    <span class="engine-status live" id="engineStatus">Live AI engine</span>
+                </div>
+
+                <div class="samples-label">Quick Test Scenarios:</div>
+                <div class="button-group">
+                    <button class="btn-sample" onclick="loadSample(0)">Fake Internship</button>
+                    <button class="btn-sample" onclick="loadSample(1)">UPI/KYC Scam</button>
+                    <button class="btn-sample" onclick="loadSample(2)">Courier Lure</button>
+                    <button class="btn-sample" onclick="loadSample(3)">Legitimate</button>
+                </div>
+
+                <div class="input-wrapper">
+                    <textarea id="messageInput" placeholder="Paste any suspicious SMS, WhatsApp forward, email, link, or job offer here..."></textarea>
+                    <div class="red-flag-hint">
+                        Red flags detected:
+                        <span id="flagTags"></span>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn-primary" onclick="analyzeMessage()">Analyze Message</button>
+                    <button class="btn-secondary" onclick="clearInput()">Clear</button>
+                </div>
+
+                <!-- Quiz Mode Toggle -->
+                <div style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 16px;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: #f1f5f9;">Test Your Instincts</h3>
+                    <div class="quiz-mode" id="quizMode">
+                        <div class="quiz-scenario">
+                            <div class="quiz-text" id="quizText"></div>
+                            <div class="quiz-buttons">
+                                <button class="btn-quiz safe" onclick="submitQuizAnswer(true)">✓ Safe</button>
+                                <button class="btn-quiz scam" onclick="submitQuizAnswer(false)">✗ Scam</button>
+                            </div>
+                            <div id="quizResult"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scan History -->
+                <div style="margin-top: 24px; border-top: 1px solid #334155; padding-top: 16px;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 12px; color: #f1f5f9;">Recent Scans</h3>
+                    <div id="historyList"></div>
+                    <button class="btn-secondary history-clear" onclick="clearHistory()" style="display: none;" id="clearHistoryBtn">Clear History</button>
+                </div>
+            </div>
+
+            <!-- Right Column: Results -->
+            <div class="card">
+                <h2>Analysis Results</h2>
+                <div id="resultsContainer" class="empty-state">
+                    <p>Paste a message and click "Analyze Message" to get started.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Prompt Drawer -->
+        <div class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="margin: 0;">System Prompt</h2>
+                <button class="btn-secondary" style="padding: 6px 12px; font-size: 0.85rem;" onclick="togglePromptDrawer()">Edit</button>
+            </div>
+            <div class="prompt-drawer" id="promptDrawer" style="display: none;">
+                <div class="prompt-drawer-title">Detect • Explain • Prevent Architecture</div>
+                <div class="prompt-text" id="promptText"></div>
+                <button class="btn-primary" style="margin-top: 12px; width: 100%;" onclick="updateSystemPrompt()">Save Prompt</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================================================
+        // SYSTEM PROMPT & CONFIGURATION
+        // ============================================================================
+
+        let systemPrompt = `You are AI Scam Shield, a digital safety expert specializing in detecting and explaining online scams.
+
+TASK: Analyze the user's pasted message (SMS, WhatsApp, email, link, job offer, etc.) and return ONLY valid JSON with no markdown, no code fences, and no extra text.
+
+OUTPUT FORMAT (strict JSON):
+{
+  "detect": {
+    "riskLevel": "Low Risk" | "Suspicious" | "High-Risk Scam",
+    "riskScore": <0-100 integer>,
+    "scamVector": "UPI/KYC Phishing" | "Fake Internship/Job Fee" | "Courier/Customs Lure" | "Impersonation" | "Legitimate"
+  },
+  "explain": {
+    "hook": "Fear & Urgency" | "Advance-Fee Trap" | "Authority Impersonation" | "Too-Good-To-Be-True Reward" | "None",
+    "redFlags": [
+      "Red flag 1",
+      "Red flag 2",
+      "Red flag 3"
+    ],
+    "playbook": [
+      "Step 1: How the scammer initiates",
+      "Step 2: How they escalate pressure",
+      "Step 3: How they extract money/data"
+    ]
+  },
+  "prevent": [
+    "Safety step 1",
+    "Safety step 2",
+    "Safety step 3"
+  ]
+}`;
+
+        const quizScenarios = [
+            {
+                text: "Congratulations! You've been selected for a premium internship at TechCorp. To secure your spot, please pay ₹5,000 for the onboarding kit. Reply with your UPI ID.",
+                isScam: true,
+                explanation: "This is a classic advance-fee scam targeting students. Legitimate internships never charge upfront fees."
+            },
+            {
+                text: "Your bank account has been temporarily suspended due to unusual activity. Click here immediately to verify your OTP: bit.ly/verify-bank",
+                isScam: true,
+                explanation: "This combines urgency, OTP phishing, and a suspicious shortened URL. Banks never ask for OTPs via links."
+            },
+            {
+                text: "Hey team! Just a reminder that our study group meets tomorrow at 3 PM in the library. See you there!",
+                isScam: false,
+                explanation: "This is a legitimate, low-risk message with no financial requests or suspicious links."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let scanHistory = [];
+
+        // ============================================================================
+        // LOCAL HEURISTIC SCAM DETECTION (Fallback)
+        // ============================================================================
+
+        function detectScamLocal(message) {
+            const lowerMsg = message.toLowerCase();
+            let riskScore = 0;
+            let redFlags = [];
+            let scamVector = "Legitimate";
+            let hook = "None";
+
+            // Urgency & Fear Signals
+            if (/urgent|immediately|asap|now|don't delay|act fast|limited time|expires|hurry/.test(lowerMsg)) {
+                riskScore += 15;
+                redFlags.push("Artificial urgency or time pressure");
+                hook = "Fear & Urgency";
+            }
+
+            // Payment/OTP Requests
+            if (/otp|password|pin|cvv|card number|upi|bank|transfer|payment|pay now/.test(lowerMsg)) {
+                riskScore += 20;
+                redFlags.push("Requests for sensitive payment or OTP information");
+                hook = "Advance-Fee Trap";
+            }
+
+            // Upfront Fees
+            if (/fee|cost|charge|pay.*before|advance.*payment|registration.*fee|onboarding.*kit/.test(lowerMsg)) {
+                riskScore += 20;
+                redFlags.push("Requests for upfront fees or payments");
+                scamVector = "Fake Internship/Job Fee";
+            }
+
+            // Suspicious URLs
+            const urlRegex = /https?:\/\/[^\s]+/g;
+            const urls = message.match(urlRegex) || [];
+            urls.forEach(url => {
+                if (/bit\.ly|tinyurl|short\.link|goo\.gl/.test(url)) {
+                    riskScore += 15;
+                    redFlags.push("Shortened URL detected (common in phishing)");
+                }
+                if (/\.xyz|\.tk|\.ml|\.ga/.test(url)) {
+                    riskScore += 10;
+                    redFlags.push("Suspicious domain extension");
+                }
+                if (!url.startsWith("https://")) {
+                    riskScore += 10;
+                    redFlags.push("Non-HTTPS link (not encrypted)");
+                }
+            });
+
+            // Authority Impersonation
+            if (/bank|rbi|police|government|official|verify.*account|confirm.*identity|claim.*reward/.test(lowerMsg)) {
+                riskScore += 15;
+                redFlags.push("Impersonation of authority or official entity");
+                hook = "Authority Impersonation";
+                scamVector = "Impersonation";
+            }
+
+            // Customs/Courier Lures
+            if (/customs|parcel|delivery|package|duty|clearance|courier|shipment/.test(lowerMsg)) {
+                riskScore += 12;
+                redFlags.push("Customs or courier-related lure");
+                scamVector = "Courier/Customs Lure";
+            }
+
+            // Too-Good-To-Be-True
+            if (/free.*money|won.*prize|claim.*reward|guaranteed.*return|easy.*money|quick.*cash/.test(lowerMsg)) {
+                riskScore += 15;
+                redFlags.push("Too-good-to-be-true offer");
+                hook = "Too-Good-To-Be-True Reward";
+            }
+
+            // Spelling/Grammar Issues (common in scams)
+            if (/ur|u r|wud|shud|plz|thx/.test(lowerMsg)) {
+                riskScore += 5;
+                redFlags.push("Poor grammar and spelling (common in scams)");
+            }
+
+            riskScore = Math.min(100, riskScore);
+
+            let riskLevel = "Low Risk";
+            if (riskScore >= 60) {
+                riskLevel = "High-Risk Scam";
+            } else if (riskScore >= 35) {
+                riskLevel = "Suspicious";
+            }
+
+            if (redFlags.length === 0) {
+                redFlags.push("No major red flags detected");
+            }
+
+            const playbook = [
+                `Step 1: ${hook === "Fear & Urgency" ? "Scammer creates panic with urgent language" : "Scammer initiates contact with attractive offer"}`,
+                `Step 2: ${hook === "Advance-Fee Trap" ? "Requests upfront payment for promised service" : "Escalates pressure and builds false trust"}`,
+                `Step 3: ${hook === "Advance-Fee Trap" ? "Victim pays, then scammer disappears or asks for more money" : "Extracts money, data, or credentials before vanishing"}`
+            ];
+
+            return {
+                detect: {
+                    riskLevel,
+                    riskScore,
+                    scamVector
+                },
+                explain: {
+                    hook,
+                    redFlags: redFlags.slice(0, 4),
+                    playbook
+                },
+                prevent: [
+                    "Never click links in unsolicited messages; verify via official channels instead",
+                    "Never share OTP, password, or card details—banks never ask for these",
+                    "Legitimate jobs/internships never charge upfront fees; research the company independently",
+                    "When in doubt, ask a trusted adult or report to cybercrime authorities"
+                ]
+            };
+        }
+
+        // ============================================================================
+        // SAMPLE SCENARIOS
+        // ============================================================================
+
+        const samples = [
+            "Congratulations! You've been selected for an exclusive remote internship at GlobalTech Solutions. To secure your spot and receive your onboarding kit, please pay ₹4,999 via UPI to @globaltechsolutions. Reply with your UPI ID and phone number. Limited spots available—act fast!",
+            "URGENT: Your SBI Bank account has been temporarily suspended due to unusual activity. Click here immediately to verify your identity and OTP: bit.ly/verify-sbi-account. Do not ignore this message or your account will be permanently blocked.",
+            "Dear Customer, Your parcel is held at customs and requires ₹2,500 clearance fee. Click here to pay: tinyurl.com/customs-payment. Failure to pay within 24 hours will result in return to sender.",
+            "Hey! Just a quick reminder that our campus tech club is hosting a workshop on AI this Saturday at 2 PM in the main auditorium. Free pizza and swag! See you there 🎉"
+        ];
+
+        function loadSample(index) {
+            document.getElementById("messageInput").value = samples[index];
+            updateRedFlagTags();
+            setTimeout(() => analyzeMessage(), 100);
+        }
+
+        // ============================================================================
+        // RED FLAG HIGHLIGHTING
+        // ============================================================================
+
+        const redFlagPatterns = [
+            { pattern: /urgent|immediately|asap|now|don't delay|act fast|limited time|expires|hurry/i, type: "urgency", label: "Urgency" },
+            { pattern: /otp|password|pin|cvv|card|upi|transfer|payment|pay/i, type: "payment", label: "Payment/OTP" },
+            { pattern: /https?:\/\/[^\s]+/i, type: "link", label: "Link" }
+        ];
+
+        function updateRedFlagTags() {
+            const message = document.getElementById("messageInput").value;
+            const tags = new Set();
+
+            redFlagPatterns.forEach(({ pattern, label }) => {
+                if (pattern.test(message)) {
+                    tags.add(label);
+                }
+            });
+
+            const flagsHtml = Array.from(tags)
+                .map(tag => {
+                    let className = "flag-urgency";
+                    if (tag === "Payment/OTP") className = "flag-payment";
+                    if (tag === "Link") className = "flag-link";
+                    return `<span class="flag-tag ${className}">${tag}</span>`;
+                })
+                .join("");
+
+            document.getElementById("flagTags").innerHTML = flagsHtml || '<span style="color: #64748b;">None detected</span>';
+        }
+
+        document.getElementById("messageInput").addEventListener("input", updateRedFlagTags);
+
+        // ============================================================================
+        // ANALYSIS & DISPLAY
+        // ============================================================================
+
+        async function analyzeMessage() {
+            const message = document.getElementById("messageInput").value.trim();
+            if (!message) {
+                alert("Please paste a message to analyze.");
+                return;
+            }
+
+            const isLiveMode = document.getElementById("engineToggle").classList.contains("active");
+            let result;
+
+            if (isLiveMode) {
+                result = await callAI(message);
+            } else {
+                result = detectScamLocal(message);
+            }
+
+            displayResults(result, message);
+            addToHistory(message, result.detect.riskLevel, result.detect.riskScore);
+        }
+
+        async function callAI(message) {
+            try {
+                const apiKey = sessionStorage.getItem("adaption_api_key");
+                if (!apiKey) {
+                    console.log("No API key; using local fallback");
+                    return detectScamLocal(message);
+                }
+
+                const response = await fetch("https://api.adaption.ai/v1/responses", {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${apiKey}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: "gpt-4o-mini",
+                        system: systemPrompt,
+                        messages: [{ role: "user", content: message }],
+                        temperature: 0.7,
+                        max_tokens: 1000
+                    })
+                });
+
+                if (!response.ok) {
+                    console.log("API call failed; using local fallback");
+                    return detectScamLocal(message);
+                }
+
+                const data = await response.json();
+                const content = data.choices?.[0]?.message?.content || "";
+
+                // Parse JSON from response
+                const jsonMatch = content.match(/\{[\s\S]*\}/);
+                if (jsonMatch) {
+                    return JSON.parse(jsonMatch[0]);
+                }
+
+                return detectScamLocal(message);
+            } catch (error) {
+                console.log("API error; using local fallback:", error);
+                return detectScamLocal(message);
+            }
+        }
+
+        function displayResults(result, message) {
+            const { detect, explain, prevent } = result;
+            const riskClass = detect.riskLevel === "Low Risk" ? "risk-low" : detect.riskLevel === "Suspicious" ? "risk-suspicious" : "risk-high";
+
+            // Extract URLs
+            const urlRegex = /https?:\/\/[^\s]+/g;
+            const urls = message.match(urlRegex) || [];
+
+            let urlsHtml = "";
+            if (urls.length > 0) {
+                urlsHtml = `
+                    <div class="url-list">
+                        <strong style="color: #cbd5e1;">URLs Found:</strong>
+                        ${urls.map(url => {
+                    const isSuspicious = /bit\.ly|tinyurl\.com|short\.link|goo\.gl|\.xyz|\.tk|\.ml|\.ga/i.test(url)
+                        || !url.toLowerCase().startsWith("https://");
+                    return `<div class="url-item ${isSuspicious ? "suspicious" : "safe"}">${url}</div>`;
+                }).join("")}
+                    </div>
+                `;
+            }
+
+            const html = `
+                <div class="risk-badge ${riskClass}">${detect.riskLevel}</div>
+
+                <div class="risk-score-meter">
+                    <div class="score-label">
+                        <span>Risk Score</span>
+                        <span>${detect.riskScore}/100</span>
+                    </div>
+                    <div class="score-bar">
+                        <div class="score-fill" style="width: ${detect.riskScore}%"></div>
+                    </div>
+                </div>
+
+                <div style="margin: 16px 0; padding: 12px; background: #0f172a; border-radius: 6px;">
+                    <div style="color: #94a3b8; font-size: 0.9rem; margin-bottom: 4px;">Scam Vector</div>
+                    <div style="color: #cbd5e1; font-weight: 600;">${detect.scamVector}</div>
+                </div>
+
+                <div class="section-title">Explain</div>
+
+                <div class="hook-tag">🎣 Primary Hook: ${explain.hook}</div>
+
+                <div style="margin-bottom: 16px;">
+                    <div style="font-weight: 600; color: #f1f5f9; margin-bottom: 8px;">Red Flags:</div>
+                    <ul class="bullet-list">
+                        ${explain.redFlags.map(flag => `<li>${flag}</li>`).join("")}
+                    </ul>
+                </div>
+
+                <div class="playbook-timeline">
+                    <strong style="color: #60a5fa;">Scammer Playbook:</strong>
+                    ${explain.playbook.map((step, i) => `<div class="playbook-step"><strong>Step ${i + 1}:</strong> ${step}</div>`).join("")}
+                </div>
+
+                <div class="section-title">Prevent</div>
+                <ul class="bullet-list">
+                    ${prevent.map(step => `<li>${step}</li>`).join("")}
+                </ul>
+
+                ${urlsHtml}
+
+                <div class="warning-card">
+                    <div class="warning-card-title">📢 Forward to Friends & Family</div>
+                    <button class="btn-primary copy-button" onclick="copyWarningCard('${detect.riskLevel}', '${detect.scamVector}', '${explain.redFlags[0] || "Suspicious activity"}', '${prevent[0] || "Be cautious"}')">Copy Warning Card</button>
+                </div>
+            `;
+
+            document.getElementById("resultsContainer").innerHTML = html;
+        }
+
+        function copyWarningCard(riskLevel, scamVector, topFlag, preventStep) {
+            const message = `⚠️ *SCAM ALERT* ⚠️\n\n*Risk Level:* ${riskLevel}\n*Scam Type:* ${scamVector}\n*Top Red Flag:* ${topFlag}\n*What NOT to do:* ${preventStep}\n\n🛡️ Stay safe! Use AI Scam Shield to check suspicious messages.`;
+            navigator.clipboard.writeText(message).then(() => {
+                alert("Warning card copied! Share it on WhatsApp or other platforms.");
+            });
+        }
+
+        // ============================================================================
+        // QUIZ MODE
+        // ============================================================================
+
+        function loadQuizScenario() {
+            const scenario = quizScenarios[currentQuizIndex];
+            document.getElementById("quizText").textContent = scenario.text;
+            document.getElementById("quizResult").innerHTML = "";
+        }
+
+        function submitQuizAnswer(userAnswer) {
+            const scenario = quizScenarios[currentQuizIndex];
+            const isCorrect = userAnswer === scenario.isScam;
+            const resultDiv = document.getElementById("quizResult");
+
+            const resultHtml = `
+                <div class="quiz-result ${isCorrect ? "correct" : "incorrect"}">
+                    <strong>${isCorrect ? "✓ Correct!" : "✗ Incorrect"}</strong> ${scenario.explanation}
+                </div>
+            `;
+            resultDiv.innerHTML = resultHtml;
+
+            setTimeout(() => {
+                currentQuizIndex = (currentQuizIndex + 1) % quizScenarios.length;
+                loadQuizScenario();
+            }, 3000);
+        }
+
+        // ============================================================================
+        // UTILITY FUNCTIONS
+        // ============================================================================
+
+        function clearInput() {
+            document.getElementById("messageInput").value = "";
+            updateRedFlagTags();
+        }
+
+        function togglePromptDrawer() {
+            const drawer = document.getElementById("promptDrawer");
+            drawer.style.display = drawer.style.display === "none" ? "block" : "none";
+            if (drawer.style.display === "block") {
+                document.getElementById("promptText").textContent = systemPrompt;
+            }
+        }
+
+        function updateSystemPrompt() {
+            const newPrompt = prompt("Edit the system prompt:", systemPrompt);
+            if (newPrompt) {
+                systemPrompt = newPrompt;
+                alert("System prompt updated!");
+            }
+        }
+
+        function addToHistory(message, riskLevel, riskScore) {
+            const preview = message.substring(0, 60) + (message.length > 60 ? "..." : "");
+            scanHistory.unshift({ message, riskLevel, riskScore, time: new Date().toLocaleTimeString() });
+            if (scanHistory.length > 10) scanHistory.pop();
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById("historyList");
+            if (scanHistory.length === 0) {
+                historyList.innerHTML = '<p style="color: #64748b; font-size: 0.9rem;">No scans yet.</p>';
+                document.getElementById("clearHistoryBtn").style.display = "none";
+                return;
+            }
+
+            historyList.innerHTML = scanHistory.map((item, i) => `
+                <div class="history-item" onclick="loadFromHistory(${i})">
+                    <div class="history-item-text">${item.message}</div>
+                    <div class="history-item-meta">
+                        <span class="risk-badge ${item.riskLevel === "Low Risk" ? "risk-low" : item.riskLevel === "Suspicious" ? "risk-suspicious" : "risk-high"}" style="padding: 2px 8px; font-size: 0.75rem;">${item.riskLevel}</span>
+                        <span>${item.time}</span>
+                    </div>
+                </div>
+            `).join("");
+            document.getElementById("clearHistoryBtn").style.display = "inline-block";
+        }
+
+        function loadFromHistory(index) {
+            document.getElementById("messageInput").value = scanHistory[index].message;
+            updateRedFlagTags();
+            analyzeMessage();
+        }
+
+        function clearHistory() {
+            if (confirm("Clear all scan history?")) {
+                scanHistory = [];
+                updateHistoryDisplay();
+            }
+        }
+
+        // ============================================================================
+        // ENGINE TOGGLE
+        // ============================================================================
+
+        document.getElementById("engineToggle").addEventListener("click", function () {
+            this.classList.toggle("active");
+            const status = document.getElementById("engineStatus");
+            if (this.classList.contains("active")) {
+                status.textContent = "Live AI engine";
+                status.classList.remove("local");
+                status.classList.add("live");
+            } else {
+                status.textContent = "Local heuristic mode";
+                status.classList.remove("live");
+                status.classList.add("local");
+            }
+        });
+
+        // ============================================================================
+        // INITIALIZATION
+        // ============================================================================
+
+        window.addEventListener("load", () => {
+            loadQuizScenario();
+            updateHistoryDisplay();
+        });
+    </script>
+</body>
+</html>
