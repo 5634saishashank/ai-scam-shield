@@ -1,25 +1,21 @@
-# AI Scam Shield
+# AI Scam Shield — Detect, Explain & Prevent Digital Scams
 
-**Detect, Explain & Prevent Digital Scams**
+Built for **PromptWars × Sphoorthy Engineering College** ([Hack2skill](https://hack2skill.com/event/promptwars-x-sphoorthy/dashboard/submissions?utm_source=hack2skill&utm_medium=homepage)).
 
-Built for **PromptWars x Sphoorthy Engineering College** on **Hack2skill**.
+## Overview
+**AI Scam Shield** helps users evaluate suspicious SMS messages, WhatsApp forwards, emails, payment/UPI alerts, links, and job/internship offers through a three-part framework:
 
-AI Scam Shield helps people assess suspicious SMS messages, WhatsApp forwards, emails, payment alerts, links, and job or internship offers.
+- **Detect:** Classifies risk (`Low Risk`, `Suspicious`, or `High-Risk Scam`), calculates a risk score (`0–100`), and identifies the scam vector (such as UPI/KYC phishing, fake internship/job fees, courier/customs lures, or impersonation).
+- **Explain:** Highlights red flags in plain language, identifies the primary manipulation hook (such as *Fear & Urgency*, *Advance-Fee Trap*, *Authority Impersonation*, or *Too-Good-To-Be-True Reward*), shows inline red-flag tags in context, and outlines a 3-step scammer playbook.
+- **Prevent:** Provides actionable safety steps, URL & link inspection, a copyable warning card to share with family or friends, session scan history, and reporting channels (including `cybercrime.gov.in` and helpline `1930` in India).
 
-## Features
+## Key Features
+- **Dual-Engine Analysis:** Supports live AI inference (with an optional session-stored API key) alongside an instant client-side local heuristic rule engine fallback so the app works immediately out of the box.
+- **One-Click Threat Presets & "Test Your Instincts" Mode:** Includes sample scenarios (*Fake Internship*, *UPI/KYC Scam*, *Courier Lure*, and *Legitimate*) plus an interactive scam spotter challenge.
+- **URL & Link Inspector:** Extracts links from messages and flags shortened URLs, uncommon/high-risk TLDs, non-HTTPS links, and lookalike or non-official domains.
+- **Editable System Prompt Drawer & Shareable Warning Card:** Lets users inspect/customize the underlying *Detect • Explain • Prevent* system prompt and copy a family-friendly warning summary.
 
-- **Detect:** Classifies a message as Low Risk, Suspicious, or High-Risk Scam, assigns a risk score, and identifies a scam vector.
-- **Explain:** Describes red flags in plain language, identifies the primary manipulation hook, and lays out the scammer's playbook in three steps.
-- **Prevent:** Offers practical next steps, including independent verification and reporting guidance.
-- **Live red-flag highlighting:** Updates red-flag indicators as you type, covering urgency, payment/OTP requests, and links.
-- **Test Your Instincts:** Practice identifying scam and legitimate messages in a short interactive quiz.
-- **URL inspector:** Finds links in analyzed messages and flags suspicious patterns such as shorteners, risky domains, and non-HTTPS URLs.
-- **Shareable warning card:** Copy a concise scam warning to share with friends and family.
-- **Dual-engine analysis:** Attempts live AI analysis when configured and falls back to the built-in local heuristic engine when a key is unavailable or the request fails.
-
-The page is self-contained: its styles and scripts are inline, and it has no external asset dependencies or embedded API keys. Live AI requests use the Adaption API; without a key in the current browser session, analysis still works through the local heuristic engine.
-
-## Links
-
+## Submission & Links
+- **Event:** PromptWars × Sphoorthy Engineering College (Hack2skill)
 - **GitHub Repository:** https://github.com/5634saishashank/ai-scam-shield
-- **Live Deployed Demo:** _Not deployed yet - add the Vercel URL after deployment._
+- **Live Deployed Demo:** https://ai-scam-shield-olive.vercel.app
